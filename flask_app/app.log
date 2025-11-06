@@ -1,0 +1,19 @@
+2025-11-06 21:34:10,601 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-11-06 21:34:10,601 [INFO] [33mPress CTRL+C to quit[0m
+2025-11-06 21:34:10,601 [INFO]  * Restarting with stat
+2025-11-06 21:34:10,783 [WARNING]  * Debugger is active!
+2025-11-06 21:34:10,785 [INFO]  * Debugger PIN: 109-099-908
+2025-11-06 21:34:25,422 [INFO] Головна сторінка — сервіс працює.
+2025-11-06 21:34:25,422 [INFO] 127.0.0.1 - - [06/Nov/2025 21:34:25] "GET / HTTP/1.1" 200 -
+2025-11-06 21:34:25,562 [INFO] 127.0.0.1 - - [06/Nov/2025 21:34:25] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-11-06 21:34:30,371 [ERROR] Виникла помилка під час обробки /error
+Traceback (most recent call last):
+  File "C:\Users\Kroll\Desktop\Навчання 5 курс 1 семестр\DevOps\DevOps_iw5\flask_app\app.py", line 38, in error
+    1 / 0
+    ~~^~~
+ZeroDivisionError: division by zero
+2025-11-06 21:34:30,371 [INFO] 127.0.0.1 - - [06/Nov/2025 21:34:30] "[35m[1mGET /error HTTP/1.1[0m" 500 -
+2025-11-06 21:34:34,146 [INFO] Перевірено статус застосунку.
+2025-11-06 21:34:34,146 [INFO] 127.0.0.1 - - [06/Nov/2025 21:34:34] "GET /status HTTP/1.1" 200 -
+2025-11-06 21:34:34,205 [INFO] 127.0.0.1 - - [06/Nov/2025 21:34:34] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
