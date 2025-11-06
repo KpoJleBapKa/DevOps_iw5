@@ -40,3 +40,14 @@ def error():
         logging.exception("Виникла помилка під час обробки /error")
         send_to_statsd(f"Помилка: {str(e)}")
         return "Виникла помилка. Деталі у логах.", 500
+
+@app.route('/status')
+def status():
+    global request_count
+    request_count += 1
+    uptime = round(time.time() - start_time, 2)
+    logging.info("Перевірено статус застосунку.")
+    return jsonify({
+        "uptime_seconds": uptime,
+        "requests_handled": request_count
+    })
