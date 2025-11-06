@@ -29,3 +29,14 @@ def home():
     request_count += 1
     logging.info("Головна сторінка — сервіс працює.")
     return "Сервіс працює"
+
+@app.route('/error')
+def error():
+    global request_count
+    request_count += 1
+    try:
+        1 / 0 
+    except Exception as e:
+        logging.exception("Виникла помилка під час обробки /error")
+        send_to_statsd(f"Помилка: {str(e)}")
+        return "Виникла помилка. Деталі у логах.", 500
