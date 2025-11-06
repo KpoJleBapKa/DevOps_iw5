@@ -22,3 +22,10 @@ def send_to_statsd(message):
         sock.close()
     except Exception as e:
         logging.warning(f"Не вдалося надіслати повідомлення у StatsD: {e}")
+
+@app.route('/')
+def home():
+    global request_count
+    request_count += 1
+    logging.info("Головна сторінка — сервіс працює.")
+    return "Сервіс працює"
