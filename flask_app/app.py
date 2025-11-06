@@ -12,3 +12,13 @@ logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s [%(levelname)s] %(message)s'
 )
+
+def send_to_statsd(message):
+    try:
+        udp_ip = "127.0.0.1"
+        udp_port = 9999
+        sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        sock.sendto(message.encode(), (udp_ip, udp_port))
+        sock.close()
+    except Exception as e:
+        logging.warning(f"Не вдалося надіслати повідомлення у StatsD: {e}")
