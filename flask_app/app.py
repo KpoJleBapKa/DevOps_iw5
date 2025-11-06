@@ -51,3 +51,6 @@ def status():
         "uptime_seconds": uptime,
         "requests_handled": request_count
     })
+
+if __name__ == '__main__':
+    app.run(debug=True)
